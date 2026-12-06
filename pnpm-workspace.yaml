@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: true
+# Security override: engine.io-client@6.6.8 (latest) still pins ws ~8.21.0,
+# which is affected by GHSA-37g9-w4hg-h9qr. ws 8.x is API-compatible.
+overrides:
+  ws@>=8.0.0 <8.23.0: ">=8.23.0"
